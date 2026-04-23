@@ -1,0 +1,42 @@
+# Prompt Maestro de Replicación: Willooodesign E-Commerce (Premium Streetwear)
+
+Copia y pega el siguiente texto en cualquier IA avanzada (como yo) si alguna vez deseas reiniciar el proyecto, armar uno idéntico desde cero, o generar una base que se comporte exactamente igual a nuestra versión actual:
+
+---
+
+**Actúa como un Desarrollador Frontend Senior experto en interfaces interactivas, UX/UI brutalista y Vanilla JS.**
+Necesito construir desde cero un E-Commerce para una marca de ropa de calle premium llamada "willooodesign". No quiero usar frameworks tipo React o base de datos tradicional, **debe ser 100% "Serverless" usando únicamente HTML5, Tailwind CSS (vía CDN), Vanilla JavaScript y LocalStorage para la base de datos.**
+
+### 1. Requisitos Técnicos y Arquitectura
+- **Archivos:** `index.html`, `styles.css` y `app.js`.
+- **Tailwind Config:** Debe inyectarse un CDN de Tailwind. La configuración (tailwind.config) debe definir tipografías de Google Fonts (`Inter` para cuerpos, `Outfit` para títulos) y colores de marca personalizados: base oscuro (`#0a0a0a`), surface (`#18181b`), lime neon (`#ccff00`), magenta (`#ff00ff`), y texto blanco/muted.
+- **Base de Datos (LocalStorage):** Toda la lógica (productos y carrito) debe persistir en el navegador local. Los datos iniciales deben auto-generarse si el `localStorage` está vacío.
+
+### 2. Estilo Visual y Estética (Brutalismo Elegante y Dark Mode)
+- **Vibe:** Urbano, exclusivo, tipo "Drops" de edición limitada. Nada de bordes muy redondeados (border-radius sutil o nulo). Estilo callejero premium. 
+- **Animaciones:** 
+  - Marquee (cinta de texto corrediza) en la parte súper superior con ofertas.
+  - Efecto "glitch" al pasar el mouse por el logo principal ("willooodesign.").
+  - Botones principales con diseño "Neón" (fondo que se llena al hacer hover resaltando el color lime).
+- **Filtros visuales:** Las fotos deben tener un efecto fotográfico (ej. mix-blend-multiply o opacidad sutil que cobra un 100% al hacer hover).
+
+### 3. Funcionalidades del Frontend (Tienda Pública)
+- **Hero Section:** Gran imagen de portada con un degradado negro hacia abajo, texto gigante y botón de "Comprar Drop".
+- **Sistema de Filtros Automático:** Los botones de categorías no deben estar "hardcodeados" en el HTML. El JS debe leer los productos del inventario y dibujar los botones (Ver Todo, Remeras, Buzos, etc.) e impactar directamente en la cuadrícula de productos en tiempo real.
+- **Buscador Dinámico:** Una pequeña barra de búsqueda que filtre productos por título.
+- **Cuadrícula de Productos:** Cada tarjeta de producto muestra imagen, placa opcional de "Nuevo", título, precio actual, precio viejo tachado, y un botón para abrir el modal del producto.
+- **Modal de Compra:** Al hacer clic, se abre una ventana centrándose en el artículo. Deja seleccionar Talles (S, M, L, XL - desactivando si no hay stock) y un botón de agregar al carrito.
+- **Carrito Lateral (Sidebar):** Funciona como un cajón que sale de la derecha. Muestra los productos, su cantidad, y permite sumar o restar unidades (respetando el stock disponible de la base de datos) y eliminar ítems. Muestra subtotal y total.
+- **Botón de Checkout por WhatsApp:** Al confirmar compra, descuenta los stocks del `localStorage`, vacía el carrito, y redirecciona al protocolo `wa.me/` con un número de Corrientes, Argentina, y un mensaje pre-formateado con el detalle del pedido.
+
+### 4. Secciones Adicionales del Frontend
+- **Lo que dice la calle (Reseñas):** 3 tarjetas horizontales con citas inventadas para la estética, usando iconos de estrellas amarillas/lime de FontAwesome y fotos/nombres de perfiles (Marcos, Valentina, Thiago).
+- **Mapa y Showroom:** Un contenedor horizontal oscuro donde el fondo es un `iframe` de Google Maps apuntando a Coordenadas (Corrientes, Arg). Inicialmente debe estar en "escala de grises (grayscale)" y recuperar el color cuando le pasas el puntero del ratón por encima. Arriba del mapa, un cuadro semitransparente con info del "Showroom Secreto".
+- **Botón Flotante:** Esquina inferior derecha, un botón flotante de WhatsApp.
+- **Footer y Watermark:** En la parte inferior, marca registrada de la tienda y un bloque lateral izquierdo destacado tipo etiqueta que diga: `Derechos de autor: MTZ PROGRAMADOR WEB` y un correo de contacto: `ale.mcap1234@gmail.com`.
+
+### 5. Área de Administración (Panel Oculto)
+- **Acceso:** Haciendo Cuádruple Clic invisible en el encabezado del logo u otro acceso secreto y disparando Modal de Login. Credenciales de prueba: admin / admin123.
+- **El Dashboard:** Un panel con una tabla de todo el inventario (id, imagen chica, nombre, precio, stock, controles).
+- **Edición Completa (CRUD):** Un panel lateral (con scroll vertical usando barra del navegador) para crear o editar productos con campos de Nombre, Precio, Precio Viejo, Stock, Categoría, interruptor de "Placa Nuevo" y subida de Imagen (URL o Base64 < 2MB).
+- Cualquier cambio guardado se refleja de inmediato en la tienda (y sus categorías/filtros) y actualiza localStorage.

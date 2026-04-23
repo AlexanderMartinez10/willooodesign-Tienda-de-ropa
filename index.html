@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>willooodesign | Premium Streetwear</title>
+    
+    <!-- Tailwind Configuration -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            base: 'var(--brand-base)',
+                            surface: 'var(--brand-surface)',
+                            surfaceHover: 'var(--brand-surface-hover)',
+                            text: 'var(--brand-text)',
+                            textMuted: 'var(--brand-text-muted)',
+                            lime: 'var(--brand-lime)',
+                            magenta: 'var(--brand-magenta)',
+                            orange: 'var(--brand-orange)',
+                            border: 'var(--brand-border)',
+                            inverted: 'var(--brand-inverted)',
+                            invertedText: 'var(--brand-inverted-text)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif']
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-brand-lime selection:text-brand-base">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <!-- Top Bar Marquee -->
+        <div class="bg-brand-lime text-black py-1 overflow-hidden font-bold text-xs tracking-wider flex whitespace-nowrap">
+            <div class="animate-marquee inline-block">
+                ENVÍO GRATIS DESDE $50.000 // DROP 28:8 DISPONIBLE AHORA // CUOTAS SIN INTERÉS // WILLOOODESIGN // ENVÍO GRATIS DESDE $50.000 // DROP 28:8 DISPONIBLE AHORA // CUOTAS SIN INTERÉS // WILLOOODESIGN
+            </div>
+            <div class="animate-marquee inline-block" aria-hidden="true">
+                ENVÍO GRATIS DESDE $50.000 // DROP 28:8 DISPONIBLE AHORA // CUOTAS SIN INTERÉS // WILLOOODESIGN // ENVÍO GRATIS DESDE $50.000 // DROP 28:8 DISPONIBLE AHORA // CUOTAS SIN INTERÉS // WILLOOODESIGN
+            </div>
+        </div>
+
+        <div class="bg-brand-base/90 backdrop-blur-md border-b border-brand-border px-6 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" id="logo-trigger" class="font-display text-2xl lg:text-3xl font-black tracking-tighter text-brand-text glitch-hover select-none">
+                    willooodesign<span class="text-brand-lime">.</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 font-medium text-sm tracking-wide text-brand-text">
+                    <a href="#" class="hover:text-brand-lime transition-colors">Inicio</a>
+                    <a href="#drops" class="hover:text-brand-magenta transition-colors">Drops</a>
+                    <a href="#tienda" class="hover:text-brand-lime transition-colors">Tienda</a>
+                    <a href="#outfits" class="hover:text-brand-orange transition-colors">Outfits</a>
+                    <a href="#sobre" class="hover:text-brand-lime transition-colors">Nosotros</a>
+                </div>
+
+                <!-- Desktop Icons -->
+                <div class="hidden md:flex items-center space-x-6 text-brand-text text-lg">
+                    <button class="hover:text-brand-lime transition-colors"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <!-- Theme Toggle Button -->
+                    <button id="theme-toggle" class="hover:text-brand-lime transition-colors text-xl">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <button class="hover:text-brand-lime transition-colors"><i class="fa-regular fa-user"></i></button>
+                    <button class="hover:text-brand-magenta transition-colors"><i class="fa-regular fa-heart"></i></button>
+                    <button class="relative hover:text-brand-lime transition-colors" onclick="toggleCart()">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-brand-lime text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-2xl text-brand-text">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://images.unsplash.com/photo-1577741617424-df35ce98ea98?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80" alt="Streetwear Model">
+            <!-- Overlay to ensure text readability on all themes, but keep it mostly darkish since it's a photo -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto text-white">
+            <div class="inline-block bg-brand-magenta text-white px-3 py-1 text-xs font-bold tracking-widest uppercase mb-4 animate-pulse-slow rotate-2">
+                Drop 28:8 Ya Disponible
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-none tracking-tighter drop-shadow-lg">
+                CREATE<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-lime to-brand-magenta">YOUR STYLE</span>
+            </h1>
+            <p class="text-gray-200 drop-shadow-md mb-8 max-w-lg mx-auto text-sm md:text-base">
+                Ropa premium para la calle. Unidades limitadas. No hacemos restocks. Si lo ves, llevalo.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#tienda" class="btn-neon bg-white text-black font-bold uppercase tracking-wider px-8 py-4 text-sm">
+                    Comprar Ahora
+                </a>
+                <a href="#drops" class="border border-white/30 hover:border-brand-lime hover:text-brand-lime transition-colors bg-black/50 backdrop-blur font-bold uppercase tracking-wider px-8 py-4 text-sm text-white">
+                    Ver el Drop
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hot Drop Section -->
+    <section id="drops" class="py-20 bg-brand-surface border-y border-brand-border relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-lime/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display text-4xl md:text-5xl font-black mb-2 flex items-center gap-3 text-brand-text">
+                        ÚLTIMO DROP <span class="text-brand-orange text-2xl"><i class="fa-solid fa-fire"></i></span>
+                    </h2>
+                    <p class="text-brand-lime font-mono text-sm uppercase tracking-widest font-bold">Edición Limitada - 28:8 Collection</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <p class="text-brand-textMuted text-sm mb-1">Stock General Restante</p>
+                    <div class="font-display text-3xl font-black text-brand-text" id="fake-stock">148</div>
+                </div>
+            </div>
+
+            <!-- Drop Highlight Product -->
+            <div class="grid md:grid-cols-2 gap-8 items-center bg-brand-surfaceHover border border-brand-border p-6 lg:p-12 shadow-sm relative">
+                <div class="relative group img-container overflow-hidden bg-brand-base">
+                    <span class="absolute top-4 left-4 bg-brand-lime text-black text-xs font-bold px-2 py-1 z-10 uppercase tracking-wider">Nuevo</span>
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=800&auto=format&fit=crop" class="w-full aspect-square object-cover opacity-90 group-hover:opacity-100 transition-opacity mix-blend-multiply dark:mix-blend-normal" alt="Hoodie Oversize">
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-display text-3xl font-black mb-2 text-brand-text">Hoodie Oversize "28:8"</h3>
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl font-bold text-brand-text">$28.800</span>
+                            <span class="text-brand-textMuted line-through text-lg">$35.000</span>
+                        </div>
+                    </div>
+                    <p class="text-brand-textMuted text-sm leading-relaxed">
+                        Corte boxy fit extremo. Algodón rústico peinado 400g. Estampa en serigrafía de alta densidad en el frente y espalda. Unidades de producción escasa.
+                    </p>
+                    
+                    <div class="space-y-3">
+                        <p class="text-xs uppercase tracking-wider text-brand-textMuted font-bold">Talles Disponibles</p>
+                        <div class="flex gap-2">
+                            <button class="w-10 h-10 border border-brand-border hover:border-brand-lime flex items-center justify-center font-bold text-sm transition-colors text-brand-text">S</button>
+                            <button class="w-10 h-10 border border-brand-border hover:border-brand-lime flex items-center justify-center font-bold text-sm transition-colors text-brand-text">M</button>
+                            <button class="w-10 h-10 border border-brand-lime text-brand-lime bg-brand-lime/10 flex items-center justify-center font-bold text-sm transition-colors">L</button>
+                            <button class="w-10 h-10 border border-brand-border flex items-center justify-center font-bold text-sm opacity-50 cursor-not-allowed text-brand-textMuted">XL</button>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart({id: 'p1', name: 'Hoodie Oversize 28:8', price: 28800, image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=200', size: 'L'})" class="btn-neon w-full bg-brand-inverted text-brand-inverted-text font-bold uppercase tracking-wider py-4 mt-4 cursor-pointer z-10 block">
+                        Agregar al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Store Catalog -->
+    <section id="tienda" class="py-20 bg-brand-base">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-display text-4xl font-black mb-8 text-brand-text">LA TIENDA</h2>
+            
+            <!-- Filters Toolbar -->
+            <div class="flex flex-col md:flex-row justify-between items-center bg-brand-surfaceHover p-4 mb-8 border border-brand-border gap-4 shadow-sm">
+                <div class="flex items-center gap-4 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 hide-scrollbar" id="category-filters">
+                    <!-- Filters injected by JS -->
+                </div>
+                
+                <div class="flex w-full md:w-auto items-center gap-2 bg-brand-base border border-brand-border px-3 py-2">
+                    <i class="fa-solid fa-magnifying-glass text-brand-textMuted"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar productos..." class="bg-transparent border-none outline-none text-sm text-brand-text w-full md:w-48 placeholder-brand-textMuted">
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Outfits Section -->
+    <section id="outfits" class="py-20 bg-brand-surface border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl font-black mb-4 text-brand-text">COMPRÁ EL OUTFIT</h2>
+                <p class="text-brand-textMuted">Looks completos seleccionados por nuestros estilistas.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Outfit 1 -->
+                <div class="relative group bg-brand-base border border-brand-border p-2 shadow-sm">
+                    <div class="relative overflow-hidden mb-4 h-[600px] w-full">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" alt="Outfit 1">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 bg-brand-base/90 backdrop-blur p-4 border border-brand-border flex justify-between items-center shadow-lg">
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-brand-text">Urban Ninja Set</h4>
+                            <p class="text-brand-lime font-bold">$45.000</p>
+                        </div>
+                        <button onclick="addToCart({id: 'out1', name: 'Urban Ninja Set', price: 45000, image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=200', size: 'M'})" class="bg-brand-inverted text-brand-inverted-text w-10 h-10 rounded-full flex items-center justify-center hover:bg-brand-lime transition-colors">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Outfit 2 -->
+                <div class="relative group bg-brand-base border border-brand-border p-2 shadow-sm">
+                    <div class="relative overflow-hidden mb-4 h-[600px] w-full">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" alt="Outfit 2">
+                    </div>
+                    <div class="absolute bottom-6 left-6 right-6 bg-brand-base/90 backdrop-blur p-4 border border-brand-border flex justify-between items-center shadow-lg">
+                        <div>
+                            <h4 class="font-display font-bold text-lg text-brand-text">Neon Cyber Look</h4>
+                            <p class="text-brand-magenta font-bold">$38.500</p>
+                        </div>
+                        <button onclick="addToCart({id: 'out2', name: 'Neon Cyber Look', price: 38500, image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=200', size: 'L'})" class="bg-brand-inverted text-brand-inverted-text w-10 h-10 rounded-full flex items-center justify-center hover:bg-brand-magenta transition-colors">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="sobre" class="py-16 border-y border-brand-border bg-brand-base">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-sm">
+            <div class="p-6 border border-transparent hover:border-brand-border bg-brand-surfaceHover md:bg-transparent md:hover:bg-brand-surface transition-all">
+                <i class="fa-solid fa-box-open text-3xl mb-4 text-brand-lime"></i>
+                <h4 class="font-bold uppercase tracking-wider mb-2 text-brand-text">Envíos a todo el país</h4>
+                <p class="text-brand-textMuted">Gratis en compras superiores a $50.000. Despachamos en 24hs.</p>
+            </div>
+            <div class="p-6 border border-transparent hover:border-brand-border bg-brand-surfaceHover md:bg-transparent md:hover:bg-brand-surface transition-all">
+                <i class="fa-solid fa-shield-halved text-3xl mb-4 text-brand-magenta"></i>
+                <h4 class="font-bold uppercase tracking-wider mb-2 text-brand-text">Calidad Premium</h4>
+                <p class="text-brand-textMuted">Algodón de alta densidad, costuras reforzadas y estampas duraderas.</p>
+            </div>
+            <div class="p-6 border border-transparent hover:border-brand-border bg-brand-surfaceHover md:bg-transparent md:hover:bg-brand-surface transition-all">
+                <i class="fa-solid fa-gem text-3xl mb-4 text-brand-orange"></i>
+                <h4 class="font-bold uppercase tracking-wider mb-2 text-brand-text">Drops Limitados</h4>
+                <p class="text-brand-textMuted">No hacemos restock. Colecciones exclusivas para mantener la calle limpia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="resenas" class="py-20 bg-brand-base border-t border-brand-border overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-display text-4xl font-black mb-12 text-center text-brand-text">LO QUE DICE LA CALLE</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-brand-surface border border-brand-border p-8 relative hover:border-brand-lime transition-all">
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-lime opacity-20 absolute top-6 right-6"></i>
+                    <div class="flex gap-1 text-brand-lime mb-4 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-brand-text mb-6 italic">"La calidad de los buzos oversize no tiene sentido. El fit es exactamente lo que buscaba para mis fits diarios."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?img=11" alt="Avatar" class="w-12 h-12 rounded-full border border-brand-border">
+                        <div>
+                            <p class="text-brand-text font-bold text-sm uppercase">Marcos R.</p>
+                            <p class="text-brand-textMuted text-xs">@marcos_style</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-brand-surface border border-brand-border p-8 relative hover:border-brand-magenta transition-all">
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-magenta opacity-20 absolute top-6 right-6"></i>
+                    <div class="flex gap-1 text-brand-lime mb-4 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-brand-text mb-6 italic">"El envío fue súper rápido y el empaque premium. Te das cuenta que le ponen atención a cada detalle del packaging."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?img=5" alt="Avatar" class="w-12 h-12 rounded-full border border-brand-border">
+                        <div>
+                            <p class="text-brand-text font-bold text-sm uppercase">Valentina C.</p>
+                            <p class="text-brand-textMuted text-xs">Comprador Verificado</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-brand-surface border border-brand-border p-8 relative hover:border-brand-orange transition-all">
+                    <i class="fa-solid fa-quote-left text-4xl text-brand-orange opacity-20 absolute top-6 right-6"></i>
+                    <div class="flex gap-1 text-brand-lime mb-4 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+                    <p class="text-brand-text mb-6 italic">"Compré los pantalones parachute. Excelentes costuras. Definitivamente voy a estar atento al próximo drop."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?img=8" alt="Avatar" class="w-12 h-12 rounded-full border border-brand-border">
+                        <div>
+                            <p class="text-brand-text font-bold text-sm uppercase">Thiago L.</p>
+                            <p class="text-brand-textMuted text-xs">@tl_street</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Botón Dejar Reseña -->
+            <div class="mt-12 text-center">
+                <a href="#" onclick="showToast('¡Próximamente! Sistema de reseñas en desarrollo.'); event.preventDefault();" class="border border-brand-border hover:border-brand-lime text-brand-text hover:text-brand-lime px-8 py-3 uppercase text-sm font-bold tracking-wider transition-colors inline-flex items-center gap-3">
+                    <i class="fa-regular fa-comment"></i> Dejar mi reseña
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map -->
+    <section id="ubicacion" class="border-y border-brand-border bg-brand-surface relative h-[400px]">
+        <!-- Google Maps iframe overlay -->
+        <div class="absolute inset-0 w-full h-full grayscale opacity-80 mix-blend-luminosity hover:grayscale-0 hover:opacity-100 hover:mix-blend-normal transition-all duration-700">
+            <iframe src="https://maps.google.com/maps?q=-27.481377,-58.822150&hl=es&z=17&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center p-4">
+            <div class="bg-brand-base/90 backdrop-blur border border-brand-border p-6 shadow-2xl pointer-events-auto text-center max-w-sm">
+                <h3 class="font-display font-black text-2xl mb-2 text-brand-text uppercase">Showroom <span class="text-brand-lime">Exclusivo</span></h3>
+                <p class="text-brand-textMuted text-sm mb-4">Atención únicamente con cita previa pactada con nuestra sucursal central.<br>Corrientes, Argentina.</p>
+                <a href="https://maps.app.goo.gl/GVzyJZd5vWzRKjnSA" target="_blank" class="text-brand-lime hover:underline font-bold text-sm uppercase flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-map-pin"></i> Agendar Visita
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-surface pt-20 pb-10 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="font-display text-4xl font-black mb-6 text-brand-text">willooodesign.</h3>
+                    <p class="text-brand-textMuted mb-6 max-w-sm text-sm">
+                        Somos más que ropa, somos una declaración. Elevando el streetwear en Argentina desde 2024.
+                    </p>
+                    <form class="flex gap-2" onsubmit="event.preventDefault(); showToast('¡Gracias por suscribirte!');">
+                        <input type="email" placeholder="Tu email para enterarte" class="bg-brand-base border border-brand-border px-4 py-2 w-full text-sm outline-none focus:border-brand-lime text-brand-text">
+                        <button type="submit" class="bg-brand-inverted text-brand-inverted-text px-4 py-2 font-bold uppercase text-sm hover:bg-brand-lime transition-colors">Unirse</button>
+                    </form>
+                </div>
+                
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-bold uppercase mb-4 text-sm tracking-wider text-brand-text">Navegación</h4>
+                    <ul class="space-y-2 text-brand-textMuted text-sm">
+                        <li><a href="#" class="hover:text-brand-text transition-colors">Inicio</a></li>
+                        <li><a href="#tienda" class="hover:text-brand-text transition-colors">Tienda</a></li>
+                        <li><a href="#outfits" class="hover:text-brand-text transition-colors">Outfits</a></li>
+                        <li><a href="#" class="hover:text-brand-text transition-colors">Guía de Talles</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-bold uppercase mb-4 text-sm tracking-wider text-brand-text">Contacto</h4>
+                    <ul class="space-y-4 text-brand-textMuted text-sm">
+                        <li><a href="#" class="hover:text-brand-text transition-colors flex items-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> +54 9 11 1234-5678</a></li>
+                        <li><a href="#" class="hover:text-brand-text transition-colors flex items-center gap-2"><i class="fa-brands fa-instagram text-lg"></i> @willooodesign</a></li>
+                        <li><a href="#" class="hover:text-brand-text transition-colors flex items-center gap-2"><i class="fa-brands fa-tiktok text-lg"></i> @willooodesign</a></li>
+                        <li><a href="mailto:info@willooodesign.com" class="hover:text-brand-text transition-colors flex items-center gap-2"><i class="fa-regular fa-envelope text-lg"></i> info@willooodesign.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-brand-border pt-8 mt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-xs">
+                <div class="text-brand-textMuted text-center md:text-left p-4 border border-brand-border bg-brand-surfaceHover rounded-sm shadow-sm">
+                    <p class="uppercase font-bold tracking-widest text-brand-link mb-2 text-brand-text">
+                        <i class="fa-solid fa-code text-brand-lime mr-2"></i>Derechos de autor: <span class="bg-brand-lime text-black px-2 py-1 ml-1 rounded-[2px]">MTZ PROGRAMADOR WEB</span>
+                    </p>
+                    <p class="flex items-center justify-center md:justify-start gap-2 text-sm">
+                        <i class="fa-regular fa-envelope text-brand-magenta"></i>
+                        Contacto: <a href="mailto:ale.mcap1234@gmail.com" class="text-brand-lime font-bold hover:underline">ale.mcap1234@gmail.com</a>
+                    </p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-brand-text transition-colors">Términos y Condiciones</a>
+                    <a href="#" class="hover:text-brand-text transition-colors">Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-brand-surface border-l border-brand-border z-50 transform translate-x-full flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-brand-border flex justify-between items-center bg-brand-base">
+            <h2 class="font-display font-black text-xl uppercase tracking-wider text-brand-text">Tu Carrito</h2>
+            <button onclick="toggleCart()" class="text-brand-textMuted hover:text-brand-text text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected by JS -->
+            <div class="h-full flex flex-col items-center justify-center text-brand-textMuted" id="empty-cart-msg">
+                <i class="fa-solid fa-cart-shopping text-4xl mb-4 opacity-50"></i>
+                <p>Tu carrito está vacío.</p>
+                <button onclick="toggleCart()" class="mt-4 border border-brand-border px-6 py-2 text-sm uppercase hover:text-brand-text hover:border-brand-text transition-colors text-brand-text">Ir a la tienda</button>
+            </div>
+        </div>
+
+        <div class="p-6 bg-brand-base border-t border-brand-border shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
+            <div class="flex justify-between items-center mb-4 text-sm text-brand-textMuted">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="font-bold text-brand-text">$0</span>
+            </div>
+            <div class="flex justify-between items-center mb-6 border-t border-brand-border pt-4">
+                <span class="font-bold uppercase tracking-wider text-brand-text">Total</span>
+                <span id="cart-total" class="font-display font-black text-2xl text-brand-lime">$0</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="btn-neon w-full bg-brand-inverted text-brand-inverted-text font-bold uppercase tracking-wider py-4">
+                Iniciar Pago
+            </button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden opacity-0 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="bg-brand-surfaceHover border border-brand-border shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative z-10 flex flex-col md:flex-row">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-white z-20 bg-black/50 w-8 h-8 rounded-full flex items-center justify-center hover:bg-brand-magenta transition-colors"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="w-full md:w-1/2 bg-brand-base">
+                <img id="modal-img" src="" class="w-full h-full object-cover aspect-square md:aspect-auto mix-blend-multiply dark:mix-blend-normal" alt="Producto">
+            </div>
+            
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col">
+                <span id="modal-badge" class="bg-brand-lime text-black text-xs font-bold px-2 py-1 uppercase tracking-wider w-max mb-4 hidden">Nuevo</span>
+                <h3 id="modal-title" class="font-display text-3xl font-black mb-2 text-brand-text">Producto</h3>
+                <div class="text-2xl font-bold mb-6 text-brand-text" id="modal-price">$0</div>
+                
+                <p class="text-brand-textMuted text-sm leading-relaxed mb-8" id="modal-desc">
+                    Descripción del producto.
+                </p>
+
+                <div class="mb-6">
+                    <p class="text-xs uppercase tracking-wider text-brand-textMuted font-bold mb-3">Selecciona Talle</p>
+                    <div class="flex gap-2" id="modal-sizes-container">
+                        <button onclick="selectModalSize('S', this)" class="size-btn w-10 h-10 border border-brand-lime bg-brand-lime/10 flex items-center justify-center font-bold text-sm transition-colors text-brand-lime">S</button>
+                        <button onclick="selectModalSize('M', this)" class="size-btn w-10 h-10 border border-brand-border hover:border-brand-lime flex items-center justify-center font-bold text-sm transition-colors text-brand-text">M</button>
+                        <button onclick="selectModalSize('L', this)" class="size-btn w-10 h-10 border border-brand-border hover:border-brand-lime flex items-center justify-center font-bold text-sm transition-colors text-brand-text">L</button>
+                        <button onclick="selectModalSize('XL', this)" class="size-btn w-10 h-10 border border-brand-border hover:border-brand-lime flex items-center justify-center font-bold text-sm transition-colors text-brand-text">XL</button>
+                    </div>
+                </div>
+
+                <div class="mt-auto">
+                    <button id="modal-add-btn" class="btn-neon w-full bg-brand-inverted text-brand-inverted-text font-bold uppercase tracking-wider py-4">
+                        Agregar al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden opacity-0 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAdminLogin()"></div>
+        <div class="bg-brand-surface border border-brand-border shadow-2xl p-8 relative z-10 w-full max-w-sm rounded-[4px] transform transition-transform scale-95">
+            <h3 class="font-display text-2xl font-black mb-6 text-brand-text text-center uppercase tracking-wider">Acceso Restringido</h3>
+            <div class="space-y-4">
+                <input type="text" id="admin-user" placeholder="Usuario" class="bg-brand-base border border-brand-border px-4 py-3 w-full text-sm outline-none focus:border-brand-lime text-brand-text">
+                <input type="password" id="admin-pass" placeholder="Contraseña" class="bg-brand-base border border-brand-border px-4 py-3 w-full text-sm outline-none focus:border-brand-lime text-brand-text" onkeypress="if(event.key === 'Enter') loginAdmin()">
+                <button onclick="loginAdmin()" class="btn-neon w-full bg-brand-inverted text-brand-inverted-text font-bold uppercase tracking-wider py-3 mt-2">Ingresar</button>
+                <p id="admin-error" class="text-brand-magenta text-xs font-bold text-center !mt-4 hidden animate-pulse">Credenciales inválidas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="admin-dashboard" class="fixed inset-0 z-[60] hidden opacity-0 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-md"></div>
+        <div class="bg-brand-surface border border-brand-border shadow-2xl w-full max-w-6xl h-[90vh] relative z-10 flex flex-col rounded-[4px] overflow-hidden transform transition-transform scale-95">
+            <!-- Header Admin -->
+            <div class="bg-brand-base border-b border-brand-border px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <h3 class="font-display text-xl sm:text-2xl font-black text-brand-text flex items-center gap-3">
+                    <i class="fa-solid fa-bolt text-brand-lime"></i> PANEL DE CONTROL
+                </h3>
+                <div class="flex gap-4">
+                    <button onclick="openProductForm()" class="bg-brand-lime text-black font-bold uppercase text-xs tracking-wider px-4 py-2 hover:bg-white transition-colors"><i class="fa-solid fa-plus mr-2"></i>Nuevo Producto</button>
+                    <button onclick="closeAdminDashboard()" class="text-brand-textMuted hover:text-brand-magenta text-xl px-2"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            
+            <!-- Contenido Admin -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6" id="admin-product-list">
+                <!-- Se inyecta la tabla por JS -->
+            </div>
+            
+            <!-- Panel Lateral de Edición (Oculto) -->
+            <div id="admin-form-panel" class="absolute top-0 right-0 w-full md:w-[450px] h-full bg-brand-base border-l border-brand-border transform translate-x-full transition-transform duration-300 flex flex-col shadow-[0_0_50px_rgba(0,0,0,0.5)] z-[70]">
+                <div class="px-6 py-4 border-b border-brand-border flex justify-between items-center bg-brand-surface">
+                    <h4 class="font-bold uppercase tracking-wider text-brand-text" id="admin-form-title">Editar Producto</h4>
+                    <button onclick="closeProductForm()" class="text-brand-textMuted hover:text-brand-text"><i class="fa-solid fa-chevron-right text-lg"></i></button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-6 space-y-5 text-sm">
+                    <input type="hidden" id="edit-id">
+                    <div>
+                        <label class="block text-brand-textMuted text-xs uppercase font-bold mb-2">Nombre del Artículo</label>
+                        <input type="text" id="edit-name" class="bg-brand-surface border border-brand-border px-3 py-3 w-full text-brand-text outline-none focus:border-brand-lime transition-colors">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-brand-textMuted text-xs uppercase font-bold mb-2">Precio ($)</label>
+                            <input type="number" id="edit-price" class="bg-brand-surface border border-brand-border px-3 py-3 w-full text-brand-text outline-none focus:border-brand-lime transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-brand-textMuted text-xs uppercase font-bold mb-2">P. Tachado ($)</label>
+                            <input type="number" id="edit-oldprice" placeholder="Opcional" class="bg-brand-surface border border-brand-border px-3 py-3 w-full text-brand-text outline-none focus:border-brand-lime transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-brand-textMuted text-xs uppercase font-bold mb-2">Stock Disp.</label>
+                            <input type="number" id="edit-stock" value="10" placeholder="Unidades" class="bg-brand-surface border border-brand-border px-3 py-3 w-full text-brand-text outline-none focus:border-brand-lime transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-brand-textMuted text-xs uppercase font-bold mb-2">Categoría</label>
+                        <input type="text" id="edit-category" list="category-list" class="bg-brand-surface border border-brand-border px-3 py-3 w-full text-brand-text outline-none focus:border-brand-lime transition-colors">
+                        <datalist id="category-list">
+                            <!-- Options injected by JS -->
+                        </datalist>
+                    </div>
+                    <div class="flex items-center gap-3 bg-brand-surface p-3 border border-brand-border">
+                        <input type="checkbox" id="edit-isnew" class="accent-brand-lime w-4 h-4 cursor-pointer">
+                        <label class="text-brand-text text-xs uppercase font-bold cursor-pointer select-none" for="edit-isnew">Placa "Nuevo"</label>
+                    </div>
+                    <div>
+                        <label class="block text-brand-textMuted text-xs uppercase font-bold mb-2">Imagen de Portada</label>
+                        <p class="text-[10px] text-brand-textMuted mb-2">Puedes pegar una URL web o subir un archivo (máx 2MB recomendado).</p>
+                        <input type="text" id="edit-image-url" placeholder="https://..." class="bg-brand-surface border border-brand-border px-3 py-3 w-full mb-3 text-brand-text outline-none focus:border-brand-lime transition-colors">
+                        
+                        <div class="relative overflow-hidden w-full h-32 border-2 border-dashed border-brand-border hover:border-brand-lime transition-colors flex items-center justify-center bg-brand-surface cursor-pointer mt-2 group">
+                            <input type="file" id="edit-image-file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                            <div class="text-center group-hover:text-brand-lime text-brand-textMuted pointer-events-none transition-colors">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2 block"></i>
+                                <span class="font-bold uppercase text-xs tracking-wider block">Subir Archivo Local</span>
+                            </div>
+                        </div>
+                        <div id="edit-image-preview-container" class="mt-4 hidden">
+                            <p class="text-[10px] text-brand-textMuted uppercase font-bold mb-2">Previsualización:</p>
+                            <img id="edit-image-preview" src="" class="w-full h-32 object-cover border border-brand-border">
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 border-t border-brand-border bg-brand-surface">
+                    <button onclick="saveProduct()" class="w-full bg-brand-lime text-black font-bold uppercase tracking-wider py-4 hover:bg-white transition-colors duration-300">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Scroll up button -->
+    <button id="scroll-up" class="fixed bottom-8 left-8 bg-brand-inverted text-brand-inverted-text w-10 h-10 rounded-full flex items-center justify-center font-bold opacity-0 transition-opacity z-40 hover:bg-brand-lime shadow-lg" onclick="window.scrollTo(0,0)">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5491112345678" target="_blank" title="Hacer Consulta" class="fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(37,211,102,0.3)] hover:scale-110 hover:shadow-[0_0_30px_rgba(37,211,102,0.6)] transition-all z-[45] group">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute -top-10 right-0 bg-brand-base border border-brand-border px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-text opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-xl">
+            Atención al Cliente
+        </span>
+    </a>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js?v=5"></script>
+</body>
+</html>
